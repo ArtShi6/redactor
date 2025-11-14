@@ -2,6 +2,7 @@ package org.example.controller;
 
 import org.example.controller.action.ActionDraw;
 import org.example.controller.action.ActionInterface;
+import org.example.controller.state.State;
 import org.example.model.Model;
 import org.example.model.MyShape;
 import org.example.view.MyFrame;
@@ -17,28 +18,28 @@ public class Controller {
     MyFrame myFrame;
     MyShape myShape;
     Model model;
-    ActionInterface actionInterface;
+    State state;
+   // ActionInterface actionInterface;
 
     public Controller() {
         panel = new MyPanel(this);
         model = new Model();
-        myFrame = new MyFrame(panel);
-       actionInterface = new ActionDraw(model,new MyShape(new Ellipse2D.Double()));
+        state = new State(model);
+        myFrame = new MyFrame(panel,state);
 
-       
+
+
     }
 
-    public void setActionInterface(ActionInterface actionInterface) {
-        this.actionInterface = actionInterface;
-    }
+
 
     public void mousePressed(Point point) {
-        actionInterface.mousePress((Point2D)point);
+       state.getAction().mousePress(point);
 
     }
 
-    public void mouseDragget(Point point) {
-        actionInterface.mouseDragged((Point2D)point);
+    public void mouseDragged(Point point) {
+        state.getAction().mouseDragged(point);
     }
     public Collection<MyShape> translate(){
         return model.getList();

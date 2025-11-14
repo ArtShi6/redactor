@@ -30,7 +30,7 @@ public class MyPanel extends JPanel {
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
             public void mouseDragged(MouseEvent e) {
-                controller.mouseDragget( e.getPoint());
+                controller.mouseDragged( e.getPoint());
                 repaint();
             }
 

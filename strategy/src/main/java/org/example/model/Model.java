@@ -12,7 +12,7 @@ public class Model {
 
     public Model() {
         list = new ArrayList<>();
-        etalon = new MyShape(new Rectangle2D.Double());
+        etalon = new MyShape();
     }
 
     public void addShape() {
